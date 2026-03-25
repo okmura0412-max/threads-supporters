@@ -1,14 +1,26 @@
-import { useState, useEffect } from “react”;
+<!DOCTYPE html>
 
-const G = [
-[”#6366f1”,”#a855f7”],[”#a855f7”,”#ec4899”],[”#ec4899”,”#f59e0b”],
-[”#f59e0b”,”#10b981”],[”#10b981”,”#3b82f6”],[”#3b82f6”,”#ef4444”],
-[”#ef4444”,”#8b5cf6”],[”#8b5cf6”,”#06b6d4”],[”#06b6d4”,”#f97316”],[”#f97316”,”#6366f1”],
-];
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Threads Supporters Widget</title>
+<meta name="description" content="Threadsで応援してくれるサポーターへの感謝ウィジェット">
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Helvetica Neue','Hiragino Sans','Yu Gothic',sans-serif}#root{min-height:100vh}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.9/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect}=React;
 
-const PROMPT_NANO = `(masterpiece:1.3), (best quality:1.3), (ultra-detailed:1.2), photo, (extreme macro close-up photography:1.4), focusing on a deep embedded high-resolution text display within a pristine optical crystal block, the [PRECISION THREADS SUPPORTERS UI IMAGE IS ACCURATELY PLACED AS THE MAIN TEXTURE], [ALL TEXT IS PERFECTLY LEGIBLE, CLEAN, SHARP, AND UNREALLY LARGE], (the pink-gradient 'Threads Supporters' header and username occupy the top section of the frame), the statistics are large and clean, the names with their Japanese comments are crisp and fill the majority of the frame, [NO TEXT DISTORTION], the crystal block fills the frame completely, showing only its immense thickness and prismatic refractions around the edges, strong morning sunlight through window hits the crystal causing dramatic rainbow caustic light refractions along the crystal edge within the frame, cinematic lighting, 8k resolution, raw photo, realistic textures --negative painting, illustration, cartoon, drawing, art, (low quality:1.4), (worst quality:1.4), (blurry:1.3), distorted text, abstract patterns, noise, error, text errors, cropped, watermark, signature, username, dark mood, blurry background, hand, person`;
+const G=[[”#6366f1”,”#a855f7”],[”#a855f7”,”#ec4899”],[”#ec4899”,”#f59e0b”],[”#f59e0b”,”#10b981”],[”#10b981”,”#3b82f6”],[”#3b82f6”,”#ef4444”],[”#ef4444”,”#8b5cf6”],[”#8b5cf6”,”#06b6d4”],[”#06b6d4”,”#f97316”],[”#f97316”,”#6366f1”]];
 
-const PROMPT_GEMINI = `添付した画像を、厚みのある透明な光学クリスタルブロックの中にレーザー刻印されたように加工してください。
+const PROMPT_NANO=`(masterpiece:1.3), (best quality:1.3), (ultra-detailed:1.2), photo, (extreme macro close-up photography:1.4), focusing on a deep embedded high-resolution text display within a pristine optical crystal block, the [PRECISION THREADS SUPPORTERS UI IMAGE IS ACCURATELY PLACED AS THE MAIN TEXTURE], [ALL TEXT IS PERFECTLY LEGIBLE, CLEAN, SHARP, AND UNREALLY LARGE], (the pink-gradient 'Threads Supporters' header and username occupy the top section of the frame), the statistics are large and clean, the names with their Japanese comments are crisp and fill the majority of the frame, [NO TEXT DISTORTION], the crystal block fills the frame completely, showing only its immense thickness and prismatic refractions around the edges, strong morning sunlight through window hits the crystal causing dramatic rainbow caustic light refractions along the crystal edge within the frame, cinematic lighting, 8k resolution, raw photo, realistic textures --negative painting, illustration, cartoon, drawing, art, (low quality:1.4), (worst quality:1.4), (blurry:1.3), distorted text, abstract patterns, noise, error, text errors, cropped, watermark, signature, username, dark mood, blurry background, hand, person`;
+
+const PROMPT_GEMINI=`添付した画像を、厚みのある透明な光学クリスタルブロックの中にレーザー刻印されたように加工してください。
 
 条件：
 
@@ -19,100 +31,47 @@ const PROMPT_GEMINI = `添付した画像を、厚みのある透明な光学ク
 - クリスタルの厚みと透明感を強調
 - 背景は不要、クリスタル自体がフレームいっぱい`;
 
-const ST = {
-bg: { minHeight:“100vh”, background:“linear-gradient(145deg,#0a0a1a 0%,#1a1a3e 40%,#0d0d2b 100%)”, fontFamily:”‘Helvetica Neue’,‘Hiragino Sans’,‘Yu Gothic’,sans-serif” },
-inp: { width:“100%”, padding:“10px 14px”, borderRadius:10, border:“1px solid rgba(255,255,255,0.12)”, background:“rgba(255,255,255,0.06)”, color:”#e0e7ff”, fontSize:13, fontFamily:“inherit”, outline:“none”, boxSizing:“border-box” },
-b1: { background:“linear-gradient(135deg,#6366f1,#a855f7)”, color:“white”, border:“none”, borderRadius:10, padding:“10px 20px”, fontSize:13, fontWeight:600, cursor:“pointer”, fontFamily:“inherit” },
-b2: { background:“rgba(255,255,255,0.06)”, color:”#c4b5fd”, border:“1px solid rgba(255,255,255,0.12)”, borderRadius:10, padding:“10px 20px”, fontSize:13, fontWeight:600, cursor:“pointer”, fontFamily:“inherit” },
-};
+const ST={bg:{minHeight:“100vh”,background:“linear-gradient(145deg,#0a0a1a 0%,#1a1a3e 40%,#0d0d2b 100%)”,fontFamily:“inherit”},inp:{width:“100%”,padding:“10px 14px”,borderRadius:10,border:“1px solid rgba(255,255,255,0.12)”,background:“rgba(255,255,255,0.06)”,color:”#e0e7ff”,fontSize:13,fontFamily:“inherit”,outline:“none”,boxSizing:“border-box”},b1:{background:“linear-gradient(135deg,#6366f1,#a855f7)”,color:“white”,border:“none”,borderRadius:10,padding:“10px 20px”,fontSize:13,fontWeight:600,cursor:“pointer”,fontFamily:“inherit”},b2:{background:“rgba(255,255,255,0.06)”,color:”#c4b5fd”,border:“1px solid rgba(255,255,255,0.12)”,borderRadius:10,padding:“10px 20px”,fontSize:13,fontWeight:600,cursor:“pointer”,fontFamily:“inherit”}};
+const SAMPLE=[{displayName:“サポーター例”,username:“example_user”,comments:[“いつも有益な情報ありがとうございます！”],engagementCount:3}];
+const KEY=“ts-supporters-widget”;
 
-const SAMPLE = [
-{ displayName:“サポーター例”, username:“example_user”, comments:[“いつも有益な情報ありがとうございます！”], engagementCount:3 },
-];
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));return d;}catch{return null;}}
+function save(data){try{localStorage.setItem(KEY,JSON.stringify(data));}catch{}}
 
-export default function App() {
-const [page, setPage] = useState(“widget”);
-const [supporters, setSupporters] = useState([]);
-const [myUser, setMyUser] = useState(“your_username”);
-const [myName, setMyName] = useState(“Your Name”);
-const [idx, setIdx] = useState(0);
-const [anim, setAnim] = useState(false);
-const [grid, setGrid] = useState(false);
-const [showP, setShowP] = useState(false);
-const [copied, setCopied] = useState(false);
-const [eIdx, setEIdx] = useState(null);
-const [ef, setEf] = useState({ dn:””, un:””, cm:””, ec:1 });
-const [loaded, setLoaded] = useState(false);
-const [views, setViews] = useState(””);
+function App(){
+const [page,setPage]=useState(“widget”);
+const [supporters,setSupporters]=useState([]);
+const [myUser,setMyUser]=useState(“your_username”);
+const [myName,setMyName]=useState(“Your Name”);
+const [views,setViews]=useState(””);
+const [idx,setIdx]=useState(0);
+const [anim,setAnim]=useState(false);
+const [grid,setGrid]=useState(false);
+const [showP,setShowP]=useState(false);
+const [copied,setCopied]=useState(false);
+const [eIdx,setEIdx]=useState(null);
+const [ef,setEf]=useState({dn:””,un:””,cm:””,ec:1});
+const [loaded,setLoaded]=useState(false);
 
-// Load saved data on mount
-useEffect(() => {
-const load = async () => {
-try {
-const result = await window.storage.get(“ts-widget-data”);
-if (result && result.value) {
-const data = JSON.parse(result.value);
-if (data.supporters && data.supporters.length > 0) setSupporters(data.supporters);
+useEffect(()=>{
+const d=load();
+if(d&&d.supporters&&d.supporters.length>0){setSupporters(d.supporters);if(d.myUser)setMyUser(d.myUser);if(d.myName)setMyName(d.myName);if(d.views)setViews(d.views);}
 else setSupporters(SAMPLE);
-if (data.myUser) setMyUser(data.myUser);
-if (data.myName) setMyName(data.myName);
-if (data.views) setViews(data.views);
-} else {
-setSupporters(SAMPLE);
-}
-} catch {
-setSupporters(SAMPLE);
-}
 setLoaded(true);
-};
-load();
-}, []);
+},[]);
 
-// Save data whenever it changes
-useEffect(() => {
-if (!loaded) return;
-const save = async () => {
-try {
-await window.storage.set(“ts-widget-data”, JSON.stringify({
-supporters, myUser, myName, views
-}));
-} catch (e) { console.error(“Save error:”, e); }
-};
-save();
-}, [supporters, myUser, myName, views, loaded]);
+useEffect(()=>{if(!loaded)return;save({supporters,myUser,myName,views});},[supporters,myUser,myName,views,loaded]);
+useEffect(()=>{if(page!==“widget”||grid||supporters.length===0)return;const iv=setInterval(()=>{setAnim(true);setTimeout(()=>{setIdx(p=>(p+1)%supporters.length);setAnim(false);},400);},4000);return()=>clearInterval(iv);},[page,grid,supporters.length]);
 
-useEffect(() => {
-if (page !== “widget” || grid || supporters.length === 0) return;
-const iv = setInterval(() => { setAnim(true); setTimeout(() => { setIdx(p=>(p+1)%supporters.length); setAnim(false); }, 400); }, 4000);
-return () => clearInterval(iv);
-}, [page, grid, supporters.length]);
+const sorted=[…supporters].sort((a,b)=>b.engagementCount-a.engagementCount);
+const maxE=sorted.length>0?sorted[0].engagementCount:1;
+const addS=()=>{const c=ef.cm.split(”\n”).filter(x=>x.trim());if(!ef.dn.trim())return;const s={displayName:ef.dn.trim(),username:ef.un.trim()||“user”,comments:c.length?c:[“応援してます！”],engagementCount:ef.ec||1};if(eIdx!==null){const u=[…supporters];u[eIdx]=s;setSupporters(u);setEIdx(null);}else setSupporters([…supporters,s]);setEf({dn:””,un:””,cm:””,ec:1});};
+const cp=async(text)=>{try{await navigator.clipboard.writeText(text)}catch{}setCopied(true);setTimeout(()=>setCopied(false),2500);};
 
-const sorted = […supporters].sort((a,b) => b.engagementCount - a.engagementCount);
-const maxE = sorted.length > 0 ? sorted[0].engagementCount : 1;
+if(!loaded)return React.createElement(“div”,{style:{…ST.bg,display:“flex”,alignItems:“center”,justifyContent:“center”}},React.createElement(“div”,{style:{textAlign:“center”}},React.createElement(“div”,{style:{fontSize:30,marginBottom:12}},“✨”),React.createElement(“div”,{style:{fontSize:14,color:“rgba(165,180,252,0.5)”}},“読み込み中…”)));
 
-const addS = () => {
-const c = ef.cm.split(”\n”).filter(x=>x.trim());
-if (!ef.dn.trim()) return;
-const s = { displayName:ef.dn.trim(), username:ef.un.trim()||“user”, comments:c.length?c:[“応援してます！”], engagementCount:ef.ec||1 };
-if (eIdx!==null) { const u=[…supporters]; u[eIdx]=s; setSupporters(u); setEIdx(null); }
-else setSupporters([…supporters,s]);
-setEf({dn:””,un:””,cm:””,ec:1});
-};
-
-const cp = async (text) => { try{await navigator.clipboard.writeText(text)}catch{} setCopied(true); setTimeout(()=>setCopied(false),2500); };
-
-// ===== LOADING =====
-if (!loaded) return (
-<div style={{…ST.bg,display:“flex”,alignItems:“center”,justifyContent:“center”}}>
-<div style={{textAlign:“center”}}>
-<div style={{fontSize:30,marginBottom:12}}>✨</div>
-<div style={{fontSize:14,color:“rgba(165,180,252,0.5)”}}>データを読み込み中…</div>
-</div>
-</div>
-);
-
-// ===== GUIDE PAGE =====
-if (page === “guide”) return (
+// GUIDE
+if(page===“guide”)return(
 <div style={{…ST.bg,padding:“24px 16px”}}><div style={{maxWidth:480,margin:“0 auto”}}>
 <div style={{display:“flex”,justifyContent:“space-between”,alignItems:“center”,marginBottom:20}}>
 <h2 style={{color:”#e0e7ff”,fontSize:18,margin:0}}>📖 使い方ガイド</h2>
@@ -120,18 +79,9 @@ if (page === “guide”) return (
 </div>
 <div style={{background:“rgba(99,102,241,0.08)”,borderRadius:14,padding:18,marginBottom:16,border:“1px solid rgba(99,102,241,0.15)”}}>
 <div style={{fontSize:13,fontWeight:700,color:”#c4b5fd”,marginBottom:12}}>Threads Supporters Widget とは？</div>
-<div style={{fontSize:12,color:“rgba(224,231,255,0.7)”,lineHeight:1.9}}>
-あなたのThreads投稿にいつもコメントしてくれる<br/>
-大切なフォロワーさんへの感謝を<br/>
-美しいウィジェットで表現するツールです✨
+<div style={{fontSize:12,color:“rgba(224,231,255,0.7)”,lineHeight:1.9}}>あなたのThreads投稿にいつもコメントしてくれる<br/>大切なフォロワーさんへの感謝を<br/>美しいウィジェットで表現するツールです✨</div>
 </div>
-</div>
-{[
-{ t:“Step 1: プロフィール設定”, d:”「✏️ 編集」から自分の表示名とユーザーネームを設定” },
-{ t:“Step 2: サポーター登録”, d:“Threadsの返信タブを見ながら、よくコメントしてくれる人の名前・ユーザーネーム・コメント内容を入力。エンゲージメント回数が多い人ほど上位にランキング。データは自動保存されるので、少しずつ追加していけばOK！” },
-{ t:“Step 3: ウィジェット完成！”, d:“自動でランキング＆カード表示されます。スクショしてThreadsに投稿しよう。新しいサポーターが増えたら追加するだけで、ランキングが自動更新されます” },
-{ t:“おまけ: クリスタル画像を作る🔮”, d:“① ウィジェットを「全員一覧」にしてスクショ → ②「🎨 Prompt」から Nano Banana Pro用 or Gemini用のプロンプトをコピー → ③ スクショを参照画像としてアップ → ④ プロンプトを貼って生成！テキストの正確さ重視ならGemini、クリスタルの質感重視ならNano Banana Proがおすすめ” },
-].map((s,i) => (
+{[{t:“Step 1: プロフィール設定”,d:”「✏️ 編集」から自分の表示名とユーザーネームを設定”},{t:“Step 2: サポーター登録”,d:“Threadsの返信タブを見ながら、よくコメントしてくれる人の名前・ユーザーネーム・コメント内容を入力。データは自動保存されるので、少しずつ追加していけばOK！”},{t:“Step 3: ウィジェット完成！”,d:“自動でランキング＆カード表示。スクショしてThreadsに投稿しよう”},{t:“おまけ: クリスタル画像を作る🔮”,d:“①「全員一覧」にしてスクショ →②「🎨 Prompt」からプロンプトをコピー →③ Nano Banana Pro or Geminiで画像生成！”}].map((s,i)=>(
 <div key={i} style={{background:“rgba(255,255,255,0.04)”,borderRadius:12,padding:16,marginBottom:10,border:“1px solid rgba(255,255,255,0.08)”}}>
 <div style={{fontSize:12,fontWeight:700,color:”#e0e7ff”,marginBottom:6}}>{s.t}</div>
 <div style={{fontSize:11,color:“rgba(224,231,255,0.6)”,lineHeight:1.7}}>{s.d}</div>
@@ -140,8 +90,8 @@ if (page === “guide”) return (
 </div></div>
 );
 
-// ===== EDIT PAGE =====
-if (page === “edit”) return (
+// EDIT
+if(page===“edit”)return(
 <div style={{…ST.bg,padding:“24px 16px”}}><div style={{maxWidth:480,margin:“0 auto”}}>
 <div style={{display:“flex”,justifyContent:“space-between”,alignItems:“center”,marginBottom:20}}>
 <h2 style={{color:”#e0e7ff”,fontSize:18,margin:0}}>✏️ 編集</h2>
@@ -150,26 +100,23 @@ if (page === “edit”) return (
 <div style={{background:“rgba(255,255,255,0.04)”,borderRadius:14,padding:16,marginBottom:14,border:“1px solid rgba(255,255,255,0.08)”}}>
 <div style={{fontSize:11,color:“rgba(165,180,252,0.5)”,marginBottom:8,fontWeight:600}}>あなたのプロフィール</div>
 <div style={{display:“flex”,flexDirection:“column”,gap:8}}>
-<input placeholder=“表示名（例：PR | Spark Media 広報部）” value={myName} onChange={e=>setMyName(e.target.value)} style={ST.inp} />
-<input placeholder=”@ユーザーネーム（例：mac_pro25_）” value={myUser} onChange={e=>setMyUser(e.target.value)} style={ST.inp} />
-<input placeholder=“30日間の閲覧数（例：18.2万）※任意” value={views} onChange={e=>setViews(e.target.value)} style={ST.inp} />
+<input placeholder=“表示名（例：PR | Spark Media 広報部）” value={myName} onChange={e=>setMyName(e.target.value)} style={ST.inp}/>
+<input placeholder=”@ユーザーネーム（例：mac_pro25_）” value={myUser} onChange={e=>setMyUser(e.target.value)} style={ST.inp}/>
+<input placeholder=“30日間の閲覧数（例：18.2万）※任意” value={views} onChange={e=>setViews(e.target.value)} style={ST.inp}/>
 </div>
 </div>
 <div style={{background:“rgba(99,102,241,0.06)”,borderRadius:12,padding:14,marginBottom:14,border:“1px solid rgba(99,102,241,0.12)”}}>
-<div style={{fontSize:10,color:“rgba(165,180,252,0.5)”,lineHeight:1.7}}>
-💡 Threadsアプリの「返信」タブを見ながら入力すると楽です。<br/>
-よくコメントしてくれる人ほどエンゲージメント回数を多く設定してください。
-</div>
+<div style={{fontSize:10,color:“rgba(165,180,252,0.5)”,lineHeight:1.7}}>💡 Threadsアプリの「返信」タブを見ながら入力すると楽です。</div>
 </div>
 <div style={{background:“rgba(255,255,255,0.04)”,borderRadius:14,padding:16,marginBottom:14,border:“1px solid rgba(255,255,255,0.08)”}}>
 <div style={{fontSize:11,color:“rgba(165,180,252,0.5)”,marginBottom:8,fontWeight:600}}>{eIdx!==null?“サポーターを編集”:“サポーターを追加”}</div>
 <div style={{display:“flex”,flexDirection:“column”,gap:8}}>
-<input placeholder=“表示名（例：しらす みりー）” value={ef.dn} onChange={e=>setEf({…ef,dn:e.target.value})} style={ST.inp} />
-<input placeholder=”@ユーザーネーム（例：shirasu_milly）” value={ef.un} onChange={e=>setEf({…ef,un:e.target.value})} style={ST.inp} />
-<textarea placeholder={“コメント内容（1行に1コメント）\n例：いつも有益な情報ありがとうございます！\n今日からやってみます😊”} value={ef.cm} onChange={e=>setEf({…ef,cm:e.target.value})} style={{…ST.inp,height:80,resize:“vertical”}} />
+<input placeholder=“表示名（例：しらす みりー）” value={ef.dn} onChange={e=>setEf({…ef,dn:e.target.value})} style={ST.inp}/>
+<input placeholder=”@ユーザーネーム（例：shirasu_milly）” value={ef.un} onChange={e=>setEf({…ef,un:e.target.value})} style={ST.inp}/>
+<textarea placeholder={“コメント内容（1行に1コメント）\n例：いつも有益な情報ありがとうございます！”} value={ef.cm} onChange={e=>setEf({…ef,cm:e.target.value})} style={{…ST.inp,height:80,resize:“vertical”}}/>
 <div style={{display:“flex”,alignItems:“center”,gap:8}}>
 <span style={{fontSize:11,color:“rgba(165,180,252,0.5)”,whiteSpace:“nowrap”}}>エンゲージメント回数</span>
-<input type=“number” min=“1” max=“99” value={ef.ec} onChange={e=>setEf({…ef,ec:parseInt(e.target.value)||1})} style={{…ST.inp,width:60,textAlign:“center”}} />
+<input type=“number” min=“1” max=“99” value={ef.ec} onChange={e=>setEf({…ef,ec:parseInt(e.target.value)||1})} style={{…ST.inp,width:60,textAlign:“center”}}/>
 </div>
 <div style={{display:“flex”,gap:8}}>
 <button onClick={addS} style={ST.b1}>{eIdx!==null?“更新”:“追加”}</button>
@@ -178,192 +125,116 @@ if (page === “edit”) return (
 </div>
 </div>
 <div style={{fontSize:11,color:“rgba(165,180,252,0.5)”,marginBottom:8}}>登録済み: {supporters.length}人（エンゲージメント順に自動ランキング）</div>
-{sorted.map((s,i)=>{
-const origIdx = supporters.findIndex(x=>x.username===s.username);
-return (
+{sorted.map((s,i)=>{const oi=supporters.findIndex(x=>x.username===s.username);return(
 <div key={i} style={{background:“rgba(255,255,255,0.04)”,borderRadius:10,padding:“10px 14px”,border:“1px solid rgba(255,255,255,0.08)”,display:“flex”,justifyContent:“space-between”,alignItems:“center”,marginBottom:6}}>
 <div style={{display:“flex”,alignItems:“center”,gap:10}}>
 <div style={{width:24,height:24,borderRadius:“50%”,background:`linear-gradient(135deg,${G[i%G.length][0]},${G[i%G.length][1]})`,display:“flex”,alignItems:“center”,justifyContent:“center”,fontSize:11,fontWeight:700,color:“white”,flexShrink:0}}>{s.displayName[0]}</div>
-<div>
-<div style={{fontSize:12,fontWeight:600,color:”#e0e7ff”}}>#{i+1} {s.displayName}</div>
-<div style={{fontSize:10,color:“rgba(165,180,252,0.4)”}}>@{s.username} · {s.engagementCount}回 · {s.comments.length}コメント</div>
-</div>
+<div><div style={{fontSize:12,fontWeight:600,color:”#e0e7ff”}}>#{i+1} {s.displayName}</div><div style={{fontSize:10,color:“rgba(165,180,252,0.4)”}}>@{s.username} · {s.engagementCount}回</div></div>
 </div>
 <div style={{display:“flex”,gap:4}}>
-<button onClick={()=>{setEIdx(origIdx);setEf({dn:s.displayName,un:s.username,cm:s.comments.join(”\n”),ec:s.engagementCount});}} style={{background:“none”,border:“none”,color:”#a5b4fc”,cursor:“pointer”,fontSize:14}}>✏️</button>
-<button onClick={()=>setSupporters(supporters.filter((_,j)=>j!==origIdx))} style={{background:“none”,border:“none”,color:”#f87171”,cursor:“pointer”,fontSize:14}}>🗑️</button>
+<button onClick={()=>{setEIdx(oi);setEf({dn:s.displayName,un:s.username,cm:s.comments.join(”\n”),ec:s.engagementCount});}} style={{background:“none”,border:“none”,color:”#a5b4fc”,cursor:“pointer”,fontSize:14}}>✏️</button>
+<button onClick={()=>setSupporters(supporters.filter((_,j)=>j!==oi))} style={{background:“none”,border:“none”,color:”#f87171”,cursor:“pointer”,fontSize:14}}>🗑️</button>
 </div>
 </div>
 );})}
 <div style={{marginTop:16,padding:14,background:“rgba(46,204,113,0.06)”,borderRadius:10,border:“1px solid rgba(46,204,113,0.12)”}}>
 <div style={{fontSize:10,color:“rgba(46,204,113,0.7)”,textAlign:“center”}}>💾 データは自動保存されます。ページを閉じても次回そのまま使えます。</div>
 </div>
-<button onClick={async()=>{if(confirm(“全データをリセットしますか？この操作は元に戻せません。”)){setSupporters([]);setMyUser(“your_username”);setMyName(“Your Name”);setViews(””);try{await window.storage.delete(“ts-widget-data”)}catch{}}}} style={{…ST.b2,width:“100%”,marginTop:10,fontSize:11,color:”#f87171”,borderColor:“rgba(248,113,113,0.2)”}}>
-🗑️ 全データをリセット
-</button>
+<button onClick={()=>{if(confirm(“全データをリセットしますか？”)){setSupporters([]);setMyUser(“your_username”);setMyName(“Your Name”);setViews(””);localStorage.removeItem(KEY);}}} style={{…ST.b2,width:“100%”,marginTop:10,fontSize:11,color:”#f87171”,borderColor:“rgba(248,113,113,0.2)”}}>🗑️ 全データをリセット</button>
 </div></div>
 );
 
-// ===== PROMPT MODAL =====
-const PM = showP&&(<div style={{position:“fixed”,top:0,left:0,right:0,bottom:0,background:“rgba(0,0,0,0.8)”,backdropFilter:“blur(8px)”,display:“flex”,alignItems:“center”,justifyContent:“center”,zIndex:100,padding:16}} onClick={()=>setShowP(false)}>
+// PROMPT MODAL
+const PM=showP&&(<div style={{position:“fixed”,top:0,left:0,right:0,bottom:0,background:“rgba(0,0,0,0.8)”,backdropFilter:“blur(8px)”,display:“flex”,alignItems:“center”,justifyContent:“center”,zIndex:100,padding:16}} onClick={()=>setShowP(false)}>
 <div onClick={e=>e.stopPropagation()} style={{background:“linear-gradient(135deg,#1a1a3e,#0d0d2b)”,borderRadius:20,border:“1px solid rgba(255,255,255,0.12)”,padding:24,maxWidth:460,width:“100%”,maxHeight:“85vh”,overflowY:“auto”}}>
 <div style={{fontSize:16,fontWeight:700,color:”#e0e7ff”,marginBottom:14}}>🔮 クリスタル画像の作り方</div>
-
-```
-  {/* Steps */}
-  <div style={{background:"rgba(99,102,241,0.08)",borderRadius:12,padding:14,marginBottom:16,border:"1px solid rgba(99,102,241,0.15)"}}>
-    <div style={{fontSize:10,color:"rgba(224,231,255,0.7)",lineHeight:2}}>
-      <b>①</b> ウィジェットで「👥 全員一覧」にしてスクショ<br/>
-      <b>②</b> 下のプロンプトをコピー<br/>
-      <b>③</b> Nano Banana Pro or Geminiで画像生成<br/>
-      <b>④</b> スクショを「参照画像」としてアップロード<br/>
-      <b>⑤</b> プロンプトを貼り付けて生成！
-    </div>
-  </div>
-
-  {/* Nano Banana Pro */}
-  <div style={{marginBottom:16}}>
-    <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:8}}>
-      <div style={{background:"rgba(168,85,247,0.15)",padding:"3px 10px",borderRadius:8,fontSize:10,fontWeight:700,color:"#c084fc"}}>Nano Banana Pro</div>
-      <div style={{fontSize:9,color:"rgba(165,180,252,0.4)"}}>Higgsfield AI</div>
-    </div>
-    <div style={{background:"rgba(0,0,0,0.3)",borderRadius:10,padding:12,border:"1px solid rgba(255,255,255,0.08)",marginBottom:8,maxHeight:120,overflowY:"auto"}}>
-      <div style={{fontSize:9,color:"rgba(224,231,255,0.65)",lineHeight:1.6,wordBreak:"break-word"}}>{PROMPT_NANO}</div>
-    </div>
-    <button onClick={()=>cp(PROMPT_NANO)} style={{...ST.b1,width:"100%",padding:"10px",fontSize:12,background:"linear-gradient(135deg,#7c3aed,#a855f7)"}}>{copied?"✅ コピー完了！":"📋 Nano Banana用をコピー"}</button>
-  </div>
-
-  {/* Gemini */}
-  <div style={{marginBottom:16}}>
-    <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:8}}>
-      <div style={{background:"rgba(59,130,246,0.15)",padding:"3px 10px",borderRadius:8,fontSize:10,fontWeight:700,color:"#60a5fa"}}>Gemini</div>
-      <div style={{fontSize:9,color:"rgba(165,180,252,0.4)"}}>Google AI</div>
-    </div>
-    <div style={{background:"rgba(0,0,0,0.3)",borderRadius:10,padding:12,border:"1px solid rgba(255,255,255,0.08)",marginBottom:8,maxHeight:120,overflowY:"auto"}}>
-      <div style={{fontSize:9,color:"rgba(224,231,255,0.65)",lineHeight:1.6,wordBreak:"break-word",whiteSpace:"pre-wrap"}}>{PROMPT_GEMINI}</div>
-    </div>
-    <button onClick={()=>cp(PROMPT_GEMINI)} style={{...ST.b1,width:"100%",padding:"10px",fontSize:12,background:"linear-gradient(135deg,#2563eb,#3b82f6)"}}>{copied?"✅ コピー完了！":"📋 Gemini用をコピー"}</button>
-  </div>
-
-  {/* Tips */}
-  <div style={{padding:12,background:"rgba(255,255,255,0.03)",borderRadius:10,border:"1px solid rgba(255,255,255,0.06)"}}>
-    <div style={{fontSize:10,fontWeight:600,color:"#c4b5fd",marginBottom:6}}>💡 Tips</div>
-    <div style={{fontSize:9,color:"rgba(165,180,252,0.45)",lineHeight:1.8}}>
-      ・Geminiはスクショ添付＋日本語指示でテキストが正確に残りやすい<br/>
-      ・Nano Banana Proはクリスタルの質感がリアルに出やすい<br/>
-      ・どちらも何回か生成してベストを選んでください<br/>
-      ・スクショは「全員一覧」表示がおすすめ
-    </div>
-  </div>
+<div style={{background:“rgba(99,102,241,0.08)”,borderRadius:12,padding:14,marginBottom:16,border:“1px solid rgba(99,102,241,0.15)”}}>
+<div style={{fontSize:10,color:“rgba(224,231,255,0.7)”,lineHeight:2}}><b>①</b> ウィジェットで「👥 全員一覧」にしてスクショ<br/><b>②</b> 下のプロンプトをコピー<br/><b>③</b> Nano Banana Pro or Geminiで画像生成<br/><b>④</b> スクショを「参照画像」としてアップロード<br/><b>⑤</b> プロンプトを貼り付けて生成！</div>
 </div>
-```
+<div style={{marginBottom:16}}>
+<div style={{display:“flex”,alignItems:“center”,gap:8,marginBottom:8}}><div style={{background:“rgba(168,85,247,0.15)”,padding:“3px 10px”,borderRadius:8,fontSize:10,fontWeight:700,color:”#c084fc”}}>Nano Banana Pro</div><div style={{fontSize:9,color:“rgba(165,180,252,0.4)”}}>Higgsfield AI</div></div>
+<div style={{background:“rgba(0,0,0,0.3)”,borderRadius:10,padding:12,border:“1px solid rgba(255,255,255,0.08)”,marginBottom:8,maxHeight:120,overflowY:“auto”}}><div style={{fontSize:9,color:“rgba(224,231,255,0.65)”,lineHeight:1.6,wordBreak:“break-word”}}>{PROMPT_NANO}</div></div>
+<button onClick={()=>cp(PROMPT_NANO)} style={{…ST.b1,width:“100%”,padding:“10px”,fontSize:12,background:“linear-gradient(135deg,#7c3aed,#a855f7)”}}>{copied?“✅ コピー完了！”:“📋 Nano Banana用をコピー”}</button>
+</div>
+<div style={{marginBottom:16}}>
+<div style={{display:“flex”,alignItems:“center”,gap:8,marginBottom:8}}><div style={{background:“rgba(59,130,246,0.15)”,padding:“3px 10px”,borderRadius:8,fontSize:10,fontWeight:700,color:”#60a5fa”}}>Gemini</div><div style={{fontSize:9,color:“rgba(165,180,252,0.4)”}}>Google AI</div></div>
+<div style={{background:“rgba(0,0,0,0.3)”,borderRadius:10,padding:12,border:“1px solid rgba(255,255,255,0.08)”,marginBottom:8,maxHeight:120,overflowY:“auto”}}><div style={{fontSize:9,color:“rgba(224,231,255,0.65)”,lineHeight:1.6,wordBreak:“break-word”,whiteSpace:“pre-wrap”}}>{PROMPT_GEMINI}</div></div>
+<button onClick={()=>cp(PROMPT_GEMINI)} style={{…ST.b1,width:“100%”,padding:“10px”,fontSize:12,background:“linear-gradient(135deg,#2563eb,#3b82f6)”}}>{copied?“✅ コピー完了！”:“📋 Gemini用をコピー”}</button>
+</div>
+<div style={{padding:12,background:“rgba(255,255,255,0.03)”,borderRadius:10,border:“1px solid rgba(255,255,255,0.06)”}}><div style={{fontSize:10,fontWeight:600,color:”#c4b5fd”,marginBottom:6}}>💡 Tips</div><div style={{fontSize:9,color:“rgba(165,180,252,0.45)”,lineHeight:1.8}}>・Geminiはテキストが正確に残りやすい<br/>・Nano Banana Proはクリスタルの質感がリアル<br/>・何回か生成してベストを選んでください</div></div>
+</div>
 
   </div>);
 
-// ===== WIDGET =====
-const act = sorted[idx % Math.max(sorted.length,1)];
-return (
+// WIDGET
+const act=sorted[idx%Math.max(sorted.length,1)];
+return(
 <div style={{…ST.bg,display:“flex”,flexDirection:“column”,alignItems:“center”,padding:“24px 16px”,position:“relative”,overflow:“hidden”}}>
 {PM}
-<div style={{position:“absolute”,top:”-20%”,left:”-10%”,width:“50%”,height:“50%”,background:“radial-gradient(circle,rgba(99,102,241,0.08),transparent 70%)”,pointerEvents:“none”}} />
-<div style={{position:“absolute”,bottom:”-10%”,right:”-10%”,width:“40%”,height:“40%”,background:“radial-gradient(circle,rgba(236,72,153,0.06),transparent 70%)”,pointerEvents:“none”}} />
-
-```
-  <div style={{width:"100%",maxWidth:480,display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14,zIndex:1,flexWrap:"wrap",gap:6}}>
-    <div style={{display:"flex",gap:6}}>
-      <button onClick={()=>setPage("guide")} style={{...ST.b2,fontSize:11,padding:"8px 12px"}}>📖 使い方</button>
-      <button onClick={()=>setPage("edit")} style={{...ST.b1,fontSize:11,padding:"8px 12px"}}>✏️ 編集</button>
-    </div>
-    <button onClick={()=>setShowP(true)} style={{...ST.b2,fontSize:10,padding:"8px 12px",borderColor:"rgba(168,85,247,0.3)",color:"#c084fc"}}>🎨 Prompt</button>
-  </div>
-
-  <div style={{textAlign:"center",marginBottom:10,zIndex:1}}>
-    <div style={{fontSize:10,letterSpacing:4,color:"rgba(165,180,252,0.5)",textTransform:"uppercase",marginBottom:6}}>Thank You Always</div>
-    <h1 style={{fontSize:24,fontWeight:700,background:"linear-gradient(135deg,#e0e7ff,#a5b4fc,#c084fc,#f0abfc)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",margin:0,lineHeight:1.3}}>Threads Supporters</h1>
-    <div style={{fontSize:11,color:"rgba(165,180,252,0.35)",marginTop:5}}>@{myUser} を支えてくれる皆さんへ</div>
-  </div>
-
-  {sorted.length>0&&<div style={{display:"flex",gap:18,marginBottom:20,padding:"8px 20px",borderRadius:14,background:"rgba(255,255,255,0.03)",border:"1px solid rgba(255,255,255,0.06)"}}>
-    <div style={{textAlign:"center"}}><div style={{fontSize:17,fontWeight:700,color:"#c4b5fd"}}>{sorted.length}</div><div style={{fontSize:8,color:"rgba(165,180,252,0.45)"}}>Supporters</div></div>
-    <div style={{textAlign:"center"}}><div style={{fontSize:17,fontWeight:700,color:"#c4b5fd"}}>{sorted.reduce((a,b)=>a+b.engagementCount,0)}+</div><div style={{fontSize:8,color:"rgba(165,180,252,0.45)"}}>Engagements</div></div>
-    {views&&<div style={{textAlign:"center"}}><div style={{fontSize:17,fontWeight:700,color:"#c4b5fd"}}>{views}</div><div style={{fontSize:8,color:"rgba(165,180,252,0.45)"}}>30d Views</div></div>}
-  </div>}
-
-  {sorted.length===0?(
-    <div style={{textAlign:"center",padding:"40px 20px"}}>
-      <div style={{fontSize:40,marginBottom:12}}>✨</div>
-      <div style={{fontSize:14,color:"rgba(224,231,255,0.6)",lineHeight:1.8,marginBottom:20}}>
-        「✏️ 編集」からサポーターを<br/>登録してウィジェットを完成させよう！
-      </div>
-      <button onClick={()=>setPage("edit")} style={{...ST.b1,fontSize:14,padding:"12px 28px"}}>✏️ 編集を始める</button>
-    </div>
-  ):!grid?(
-    <div style={{width:"100%",maxWidth:400,marginBottom:20}}>
-      <div style={{
-        background:"linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02))",
-        backdropFilter:"blur(20px)",borderRadius:20,border:"1px solid rgba(255,255,255,0.12)",padding:24,
-        boxShadow:"0 8px 32px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.1)",
-        transition:"all 0.4s cubic-bezier(0.4,0,0.2,1)",
-        opacity:anim?0:1,transform:anim?"translateY(10px) scale(0.98)":"none",
-        position:"relative",overflow:"hidden",
-      }}>
-        <div style={{position:"absolute",top:0,left:0,right:0,height:"40%",background:"linear-gradient(180deg,rgba(255,255,255,0.04),transparent)",borderRadius:"20px 20px 0 0",pointerEvents:"none"}} />
-        <div style={{position:"absolute",top:14,right:14,background:"linear-gradient(135deg,#6366f1,#a855f7)",color:"white",fontSize:9,fontWeight:700,padding:"3px 9px",borderRadius:16}}>#{(idx%sorted.length)+1}</div>
-        {act&&<>
-          <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:16}}>
-            <div style={{width:44,height:44,borderRadius:"50%",background:`linear-gradient(135deg,${G[idx%G.length][0]},${G[idx%G.length][1]})`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:18,fontWeight:700,color:"white",flexShrink:0,boxShadow:"0 4px 12px rgba(99,102,241,0.3)"}}>{act.displayName[0]}</div>
-            <div>
-              <div style={{fontSize:14,fontWeight:700,color:"#e0e7ff"}}>{act.displayName}</div>
-              <div style={{fontSize:10,color:"rgba(165,180,252,0.45)"}}>@{act.username}</div>
-              <div style={{fontSize:9,color:"rgba(165,180,252,0.3)"}}>{act.engagementCount} engagements</div>
-            </div>
-          </div>
-          <div style={{display:"flex",flexDirection:"column",gap:8}}>
-            {act.comments.slice(0,2).map((c,i)=>(
-              <div key={i} style={{background:"rgba(255,255,255,0.04)",borderRadius:12,padding:"10px 14px",border:"1px solid rgba(255,255,255,0.06)"}}>
-                <div style={{fontSize:9,color:"rgba(165,180,252,0.25)",marginBottom:3}}>💬</div>
-                <div style={{fontSize:12,color:"rgba(224,231,255,0.85)",lineHeight:1.6}}>{c}</div>
-              </div>
-            ))}
-          </div>
-          <div style={{marginTop:14,display:"flex",alignItems:"center",gap:8}}>
-            <div style={{flex:1,height:3,borderRadius:2,background:"rgba(255,255,255,0.06)",overflow:"hidden"}}><div style={{width:`${(act.engagementCount/maxE)*100}%`,height:"100%",borderRadius:2,background:"linear-gradient(90deg,#6366f1,#a855f7)",transition:"width 0.6s"}} /></div>
-            <div style={{fontSize:8,color:"rgba(165,180,252,0.35)"}}>Engagement</div>
-          </div>
-        </>}
-      </div>
-      <div style={{display:"flex",justifyContent:"center",gap:5,marginTop:14}}>
-        {sorted.map((_,i)=>(
-          <button key={i} onClick={()=>{setAnim(true);setTimeout(()=>{setIdx(i);setAnim(false);},300);}}
-            style={{width:i===idx%sorted.length?18:5,height:5,borderRadius:3,background:i===idx%sorted.length?"linear-gradient(90deg,#6366f1,#a855f7)":"rgba(255,255,255,0.15)",border:"none",cursor:"pointer",transition:"all 0.3s",padding:0}} />
-        ))}
-      </div>
-    </div>
-  ):(
-    <div style={{width:"100%",maxWidth:480,display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:20}}>
-      {sorted.map((f,i)=>(
-        <div key={i} style={{background:"linear-gradient(135deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02))",borderRadius:14,border:"1px solid rgba(255,255,255,0.08)",padding:14}}>
-          <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:8}}>
-            <div style={{width:30,height:30,borderRadius:"50%",background:`linear-gradient(135deg,${G[i%G.length][0]},${G[i%G.length][1]})`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:13,fontWeight:700,color:"white",flexShrink:0}}>{f.displayName[0]}</div>
-            <div style={{overflow:"hidden"}}><div style={{fontSize:10,fontWeight:700,color:"#e0e7ff",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{f.displayName}</div><div style={{fontSize:8,color:"rgba(165,180,252,0.4)"}}>{f.engagementCount} eng.</div></div>
-          </div>
-          <div style={{fontSize:10,color:"rgba(224,231,255,0.65)",lineHeight:1.5,background:"rgba(255,255,255,0.03)",borderRadius:8,padding:"6px 8px",border:"1px solid rgba(255,255,255,0.04)",display:"-webkit-box",WebkitLineClamp:3,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{f.comments[0]}</div>
-        </div>
-      ))}
-    </div>
-  )}
-
-  {sorted.length>0&&<button onClick={()=>setGrid(!grid)} style={{background:"linear-gradient(135deg,rgba(99,102,241,0.2),rgba(168,85,247,0.2))",border:"1px solid rgba(99,102,241,0.3)",color:"#c4b5fd",fontSize:12,fontWeight:600,padding:"10px 24px",borderRadius:12,cursor:"pointer",marginBottom:22,fontFamily:"inherit"}}>
-    {grid?"✨ カード表示":"👥 全員一覧"}
-  </button>}
-
-  <div style={{textAlign:"center",maxWidth:340,zIndex:1}}>
-    <div style={{fontSize:12,color:"rgba(224,231,255,0.55)",lineHeight:1.9}}>フォロワーが少ないうちに<br/>絡んでくれた人のこと、<br/>一生忘れない気がする。</div>
-    <div style={{marginTop:14,fontSize:9,color:"rgba(165,180,252,0.25)",letterSpacing:1}}>@{myUser} ── {myName}</div>
-  </div>
-  <div style={{marginTop:24,fontSize:7,color:"rgba(165,180,252,0.15)",letterSpacing:2,textAlign:"center"}}>THREADS SUPPORTERS WIDGET</div>
+<div style={{position:“absolute”,top:”-20%”,left:”-10%”,width:“50%”,height:“50%”,background:“radial-gradient(circle,rgba(99,102,241,0.08),transparent 70%)”,pointerEvents:“none”}}/>
+<div style={{position:“absolute”,bottom:”-10%”,right:”-10%”,width:“40%”,height:“40%”,background:“radial-gradient(circle,rgba(236,72,153,0.06),transparent 70%)”,pointerEvents:“none”}}/>
+<div style={{width:“100%”,maxWidth:480,display:“flex”,justifyContent:“space-between”,alignItems:“center”,marginBottom:14,zIndex:1,flexWrap:“wrap”,gap:6}}>
+<div style={{display:“flex”,gap:6}}>
+<button onClick={()=>setPage(“guide”)} style={{…ST.b2,fontSize:11,padding:“8px 12px”}}>📖 使い方</button>
+<button onClick={()=>setPage(“edit”)} style={{…ST.b1,fontSize:11,padding:“8px 12px”}}>✏️ 編集</button>
 </div>
-```
-
+<button onClick={()=>setShowP(true)} style={{…ST.b2,fontSize:10,padding:“8px 12px”,borderColor:“rgba(168,85,247,0.3)”,color:”#c084fc”}}>🎨 Prompt</button>
+</div>
+<div style={{textAlign:“center”,marginBottom:10,zIndex:1}}>
+<div style={{fontSize:10,letterSpacing:4,color:“rgba(165,180,252,0.5)”,textTransform:“uppercase”,marginBottom:6}}>Thank You Always</div>
+<h1 style={{fontSize:24,fontWeight:700,background:“linear-gradient(135deg,#e0e7ff,#a5b4fc,#c084fc,#f0abfc)”,WebkitBackgroundClip:“text”,WebkitTextFillColor:“transparent”,margin:0,lineHeight:1.3}}>Threads Supporters</h1>
+<div style={{fontSize:11,color:“rgba(165,180,252,0.35)”,marginTop:5}}>@{myUser} を支えてくれる皆さんへ</div>
+</div>
+{sorted.length>0&&<div style={{display:“flex”,gap:18,marginBottom:20,padding:“8px 20px”,borderRadius:14,background:“rgba(255,255,255,0.03)”,border:“1px solid rgba(255,255,255,0.06)”}}>
+<div style={{textAlign:“center”}}><div style={{fontSize:17,fontWeight:700,color:”#c4b5fd”}}>{sorted.length}</div><div style={{fontSize:8,color:“rgba(165,180,252,0.45)”}}>Supporters</div></div>
+<div style={{textAlign:“center”}}><div style={{fontSize:17,fontWeight:700,color:”#c4b5fd”}}>{sorted.reduce((a,b)=>a+b.engagementCount,0)}+</div><div style={{fontSize:8,color:“rgba(165,180,252,0.45)”}}>Engagements</div></div>
+{views&&<div style={{textAlign:“center”}}><div style={{fontSize:17,fontWeight:700,color:”#c4b5fd”}}>{views}</div><div style={{fontSize:8,color:“rgba(165,180,252,0.45)”}}>30d Views</div></div>}
+</div>}
+{sorted.length===0?(<div style={{textAlign:“center”,padding:“40px 20px”}}><div style={{fontSize:40,marginBottom:12}}>✨</div><div style={{fontSize:14,color:“rgba(224,231,255,0.6)”,lineHeight:1.8,marginBottom:20}}>「✏️ 編集」からサポーターを<br/>登録してウィジェットを完成させよう！</div><button onClick={()=>setPage(“edit”)} style={{…ST.b1,fontSize:14,padding:“12px 28px”}}>✏️ 編集を始める</button></div>
+):!grid?(
+<div style={{width:“100%”,maxWidth:400,marginBottom:20}}>
+<div style={{background:“linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02))”,backdropFilter:“blur(20px)”,borderRadius:20,border:“1px solid rgba(255,255,255,0.12)”,padding:24,boxShadow:“0 8px 32px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.1)”,transition:“all 0.4s cubic-bezier(0.4,0,0.2,1)”,opacity:anim?0:1,transform:anim?“translateY(10px) scale(0.98)”:“none”,position:“relative”,overflow:“hidden”}}>
+<div style={{position:“absolute”,top:0,left:0,right:0,height:“40%”,background:“linear-gradient(180deg,rgba(255,255,255,0.04),transparent)”,borderRadius:“20px 20px 0 0”,pointerEvents:“none”}}/>
+<div style={{position:“absolute”,top:14,right:14,background:“linear-gradient(135deg,#6366f1,#a855f7)”,color:“white”,fontSize:9,fontWeight:700,padding:“3px 9px”,borderRadius:16}}>#{(idx%sorted.length)+1}</div>
+{act&&<>
+<div style={{display:“flex”,alignItems:“center”,gap:12,marginBottom:16}}>
+<div style={{width:44,height:44,borderRadius:“50%”,background:`linear-gradient(135deg,${G[idx%G.length][0]},${G[idx%G.length][1]})`,display:“flex”,alignItems:“center”,justifyContent:“center”,fontSize:18,fontWeight:700,color:“white”,flexShrink:0,boxShadow:“0 4px 12px rgba(99,102,241,0.3)”}}>{act.displayName[0]}</div>
+<div><div style={{fontSize:14,fontWeight:700,color:”#e0e7ff”}}>{act.displayName}</div><div style={{fontSize:10,color:“rgba(165,180,252,0.45)”}}>@{act.username}</div><div style={{fontSize:9,color:“rgba(165,180,252,0.3)”}}>{act.engagementCount} engagements</div></div>
+</div>
+<div style={{display:“flex”,flexDirection:“column”,gap:8}}>
+{act.comments.slice(0,2).map((c,i)=>(
+<div key={i} style={{background:“rgba(255,255,255,0.04)”,borderRadius:12,padding:“10px 14px”,border:“1px solid rgba(255,255,255,0.06)”}}><div style={{fontSize:9,color:“rgba(165,180,252,0.25)”,marginBottom:3}}>💬</div><div style={{fontSize:12,color:“rgba(224,231,255,0.85)”,lineHeight:1.6}}>{c}</div></div>
+))}
+</div>
+<div style={{marginTop:14,display:“flex”,alignItems:“center”,gap:8}}><div style={{flex:1,height:3,borderRadius:2,background:“rgba(255,255,255,0.06)”,overflow:“hidden”}}><div style={{width:`${(act.engagementCount/maxE)*100}%`,height:“100%”,borderRadius:2,background:“linear-gradient(90deg,#6366f1,#a855f7)”,transition:“width 0.6s”}}/></div><div style={{fontSize:8,color:“rgba(165,180,252,0.35)”}}>Engagement</div></div>
+</>}
+</div>
+<div style={{display:“flex”,justifyContent:“center”,gap:5,marginTop:14}}>
+{sorted.map((*,i)=>(<button key={i} onClick={()=>{setAnim(true);setTimeout(()=>{setIdx(i);setAnim(false);},300);}} style={{width:i===idx%sorted.length?18:5,height:5,borderRadius:3,background:i===idx%sorted.length?“linear-gradient(90deg,#6366f1,#a855f7)”:“rgba(255,255,255,0.15)”,border:“none”,cursor:“pointer”,transition:“all 0.3s”,padding:0}}/>))}
+</div>
+</div>
+):(
+<div style={{width:“100%”,maxWidth:480,display:“grid”,gridTemplateColumns:“1fr 1fr”,gap:10,marginBottom:20}}>
+{sorted.map((f,i)=>(
+<div key={i} style={{background:“linear-gradient(135deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02))”,borderRadius:14,border:“1px solid rgba(255,255,255,0.08)”,padding:14}}>
+<div style={{display:“flex”,alignItems:“center”,gap:8,marginBottom:8}}><div style={{width:30,height:30,borderRadius:“50%”,background:`linear-gradient(135deg,${G[i%G.length][0]},${G[i%G.length][1]})`,display:“flex”,alignItems:“center”,justifyContent:“center”,fontSize:13,fontWeight:700,color:“white”,flexShrink:0}}>{f.displayName[0]}</div><div style={{overflow:“hidden”}}><div style={{fontSize:10,fontWeight:700,color:”#e0e7ff”,whiteSpace:“nowrap”,overflow:“hidden”,textOverflow:“ellipsis”}}>{f.displayName}</div><div style={{fontSize:8,color:“rgba(165,180,252,0.4)”}}>{f.engagementCount} eng.</div></div></div>
+<div style={{fontSize:10,color:“rgba(224,231,255,0.65)”,lineHeight:1.5,background:“rgba(255,255,255,0.03)”,borderRadius:8,padding:“6px 8px”,border:“1px solid rgba(255,255,255,0.04)”,display:”-webkit-box”,WebkitLineClamp:3,WebkitBoxOrient:“vertical”,overflow:“hidden”}}>{f.comments[0]}</div>
+</div>
+))}
+</div>
+)}
+{sorted.length>0&&<button onClick={()=>setGrid(!grid)} style={{background:“linear-gradient(135deg,rgba(99,102,241,0.2),rgba(168,85,247,0.2))”,border:“1px solid rgba(99,102,241,0.3)”,color:”#c4b5fd”,fontSize:12,fontWeight:600,padding:“10px 24px”,borderRadius:12,cursor:“pointer”,marginBottom:22,fontFamily:“inherit”}}>{grid?“✨ カード表示”:“👥 全員一覧”}</button>}
+<div style={{textAlign:“center”,maxWidth:340,zIndex:1}}>
+<div style={{fontSize:12,color:“rgba(224,231,255,0.55)”,lineHeight:1.9}}>フォロワーが少ないうちに<br/>絡んでくれた人のこと、<br/>一生忘れない気がする。</div>
+<div style={{marginTop:14,fontSize:9,color:“rgba(165,180,252,0.25)”,letterSpacing:1}}>@{myUser} ── {myName}</div>
+</div>
+<div style={{marginTop:20,fontSize:7,color:“rgba(165,180,252,0.12)”,letterSpacing:2,textAlign:“center”}}>THREADS SUPPORTERS WIDGET by @mac_pro25*</div>
+</div>
 );
 }
+
+ReactDOM.createRoot(document.getElementById(“root”)).render(React.createElement(App));
+</script>
+
+</body>
+</html>
